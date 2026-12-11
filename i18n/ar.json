@@ -1,0 +1,10 @@
+{
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos): the app is the official": "--install --add-users` من مجلد مواقع (dev وtest وsandboxes وdemos): التطبيق هو",
+  ".ddev.site. Python runs in the": ".ddev.site. يعمل Python في",
+  "` sets up webship-js with the step pack @webship-js/fastapi-steps on such an app: its steps sign in": "` يُعدّ webship-js مع حزمة الخطوات @webship-js/fastapi-steps على تطبيق كهذا: تسجّل خطواتها دخول",
+  "`bash cmd-fastapi-project.sh": "`bash cmd-fastapi-project.sh",
+  "`bash cmd-tools-testing.sh": "`bash cmd-tools-testing.sh",
+  "its backend/Dockerfile), or a repository laid out as it is with --source, --ref and --path, at https://": "ملفه backend/Dockerfile)، أو مستودع بالبنية نفسها مع --source و--ref و--path، على https://",
+  "normal account user@example.com through the app's API. The app's source is in": "الحساب العادي user@example.com عبر واجهة API للتطبيق. شيفرة التطبيق المصدرية في",
+  "FastAPI": "FastAPI"
+}
