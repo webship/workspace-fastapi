@@ -2,6 +2,10 @@
 
 # @webship.co/workspace-fastapi
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-fastapi) · [GitHub](https://github.com/webship/workspace-fastapi) · [Issues](https://github.com/webship/workspace-fastapi/issues) · [Releases](https://github.com/webship/workspace-fastapi/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/fastapi) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 FastAPI for the [Webship Workspace](https://github.com/webship/workspace) dashboard: a builder that makes a FastAPI app
 from the official full-stack template (or takes one laid out as it is from its repository), builds the app's own image
 and serves it from a container of its own on a Postgres 18 of its own, the
@@ -21,7 +25,7 @@ own database hook. The builder builds on DDEV by default, and with `--runtime` o
 Kubernetes cluster: see [Runtimes](#runtimes). It needs Webship Workspace 1.0.42 or newer, the core with the database
 hook (webship/workspace#937), and says so on an older one before it makes anything.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
@@ -30,6 +34,8 @@ bash core/scripts/plugins.sh --activate fastapi --with-needs    # plugins.fastap
 bash core/scripts/plugins.sh --install fastapi                  # the builder, functions, args, AI items
 bash core/scripts/plugins.sh --configure fastapi                # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require fastapi --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page. `--install` is idempotent.
 `--uninstall` removes what it placed; an AI item you edited stays.
@@ -97,6 +103,17 @@ The `workspacePlugin` block in `package.json` is the manifest the installer read
 | Accounts | WP-CLI | The app's API: its first superuser is the app's own, the normal account is made through `/api/v1/users/` |
 | Backup and Restore | DDEV's `export-db` and `import-db` | The plugin's database hook: `pg_dump` and `pg_restore` in the app's Postgres |
 | Testing | The WordPress pack | The FastAPI pack: the API without a browser, the interactive docs, and the front end as it uses the API |
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of FastAPI (the build makes them with its own tools).
+
+| User | Role in FastAPI | What they can do |
+| --- | --- | --- |
+| `admin` | superuser | Manages users and items |
+| `user` | user | Own items |
+
+Roles as FastAPI documents them: https://github.com/fastapi/full-stack-fastapi-template/blob/master/backend/app/models.py
 
 ## The commands
 
